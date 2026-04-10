@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SmartCal — Free Online Calculators</title>
+
+    <!-- SEO and PWA Manifest -->
+    <meta name="description" content="SmartCal is a fast platform with calculators for math, finance, and health.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4299e1">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Splash Preloader -->
+    <div id="splash-preloader">
+        <div class="sp-ring"></div>
+        <div class="sp-text">SMARTCAL</div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar glass-panel">
+        <div class="nav-left">
+            <h1 class="logo" id="logoBtn">SmartCal</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="Search calculators...">
+        </div>
+        <div class="nav-right">
+            <div class="theme-switch">
+                <input type="checkbox" id="themeToggle" class="theme-checkbox">
+                <label for="themeToggle" class="theme-label">
+                    <span class="moon">🌙</span>
+                    <span class="sun">☀️</span>
+                    <div class="toggle-ball"></div>
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-container">
+
+        <!-- Home Dashboard with Category Grid -->
+        <div id="home-view" class="view-panel active">
+            <div class="hero">
+                <h2>70+ Free Calculators (15 included here)</h2>
+                <p>Select a tool below to get started instantly, offline-ready.</p>
+            </div>
+
+            <!-- Trending Categories -->
+            <div class="category-section">
+                <h3 style="color:var(--accent);">🔥 Trending Calculations</h3>
+                <div class="card-grid">
+                    <div class="calc-card" data-target="macros">
+                        <div class="icon">🥑</div>
+                        <div class="info">
+                            <h4>Macros</h4>
+                            <p>Diet & Nutrition plan</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="electricity">
+                        <div class="icon">🔌</div>
+                        <div class="info">
+                            <h4>Electricity Cost</h4>
+                            <p>Power usage expenses</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="age">
+                        <div class="icon">🎂</div>
+                        <div class="info">
+                            <h4>Age Calculator</h4>
+                            <p>Exact age in Y/M/D</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="sip">
+                        <div class="icon">📈</div>
+                        <div class="info">
+                            <h4>SIP Calculator</h4>
+                            <p>Mutual returns</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="category-section">
+                <h3>Math & Algebra</h3>
+                <div class="card-grid">
+                    <div class="calc-card" data-target="standard">
+                        <div class="icon">🔢</div>
+                        <div class="info">
+                            <h4>Standard</h4>
+                            <p>Scientific & arithmetic ops</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="quadratic">
+                        <div class="icon">➗</div>
+                        <div class="info">
+                            <h4>Quadratic</h4>
+                            <p>Solve ax² + bx + c</p>
+                        </div>
+                    </div>
+                    <!-- New Math Calculators -->
+                    <div class="calc-card" data-target="fraction">
+                        <div class="icon">⅟</div>
+                        <div class="info">
+                            <h4>Fraction</h4>
+                            <p>Add/Sub/Mul/Div</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="factor">
+                        <div class="icon">🧮</div>
+                        <div class="info">
+                            <h4>Factors</h4>
+                            <p>Find all factors</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="lcmgcd">
+                        <div class="icon">✖️</div>
+                        <div class="info">
+                            <h4>LCM / GCD</h4>
+                            <p>Least common multiple</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="log">
+                        <div class="icon">📉</div>
+                        <div class="info">
+                            <h4>Logarithm</h4>
+                            <p>Calculate logs</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="percent">
+                        <div class="icon">％</div>
+                        <div class="info">
+                            <h4>Percentage</h4>
+                            <p>Percent of numbers</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="stddev">
+                        <div class="icon">📊</div>
+                        <div class="info">
+                            <h4>Std Deviation</h4>
+                            <p>From comma separated</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="trig">
+                        <div class="icon">📐</div>
+                        <div class="info">
+                            <h4>Trigonometry</h4>
+                            <p>Sin, Cos, Tan values</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="primefact">
+                        <div class="icon">🧑‍🔬</div>
+                        <div class="info">
+                            <h4>Prime Factors</h4>
+                            <p>Decompose to primes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h3>Finance & Shopping</h3>
+                <div class="card-grid">
+                    <div class="calc-card" data-target="sip">
+                        <div class="icon">📈</div>
+                        <div class="info">
+                            <h4>SIP Calculator</h4>
+                            <p>Mutual fund returns</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="gst">
+                        <div class="icon">🧾</div>
+                        <div class="info">
+                            <h4>GST Calc</h4>
+                            <p>Add/Remove Tax</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="discount">
+                        <div class="icon">🛒</div>
+                        <div class="info">
+                            <h4>Discount</h4>
+                            <p>Sale prices & savings</p>
+                        </div>
+                    </div>
+                    <!-- New Shopping & Personal -->
+                    <div class="calc-card" data-target="salestax">
+                        <div class="icon">🏷️</div>
+                        <div class="info">
+                            <h4>Sales Tax</h4>
+                            <p>Calculate tax amounts</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="tip">
+                        <div class="icon">💵</div>
+                        <div class="info">
+                            <h4>Tip Calc</h4>
+                            <p>Split bill with tips</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="inflation">
+                        <div class="icon">🏦</div>
+                        <div class="info">
+                            <h4>Inflation</h4>
+                            <p>Buying power over time</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="salary">
+                        <div class="icon">💼</div>
+                        <div class="info">
+                            <h4>Salary to Hourly</h4>
+                            <p>Personal budgeting</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="roi">
+                        <div class="icon">📊</div>
+                        <div class="info">
+                            <h4>ROI Calc</h4>
+                            <p>Return on investment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h3>Health & Lifestyle</h3>
+                <div class="card-grid">
+                    <div class="calc-card" data-target="bodyfat">
+                        <div class="icon">🫀</div>
+                        <div class="info">
+                            <h4>Body Fat %</h4>
+                            <p>Body fat percentage</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="bodyfat">
+                        <div class="icon">🫀</div>
+                        <div class="info">
+                            <h4>Body Fat %</h4>
+                            <p>Body fat percentage</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="tdee">
+                        <div class="icon">🏃</div>
+                        <div class="info">
+                            <h4>TDEE Calc</h4>
+                            <p>Total daily energy</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="water">
+                        <div class="icon">💧</div>
+                        <div class="info">
+                            <h4>Water Intake</h4>
+                            <p>Daily hydration needs</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="bmi">
+                        <div class="icon">⚖️</div>
+                        <div class="info">
+                            <h4>BMI Tool</h4>
+                            <p>Body Mass Index</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="bmr">
+                        <div class="icon">🔥</div>
+                        <div class="info">
+                            <h4>BMR Rest</h4>
+                            <p>Resting calories</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="sleep">
+                        <div class="icon">💤</div>
+                        <div class="info">
+                            <h4>Sleep</h4>
+                            <p>Sleep cycle bedtimes</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="bpm">
+                        <div class="icon">💓</div>
+                        <div class="info">
+                            <h4>BPM Tap</h4>
+                            <p>Tap tempo counter</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h3>Science</h3>
+                <div class="card-grid">
+                    <div class="calc-card" data-target="ohms">
+                        <div class="icon">⚡</div>
+                        <div class="info">
+                            <h4>Ohm's Law</h4>
+                            <p>Volts, Amps, Resistance</p>
+                        </div>
+                    </div>
+                    <!-- New Science Calculators -->
+                    <div class="calc-card" data-target="density">
+                        <div class="icon">🧱</div>
+                        <div class="info">
+                            <h4>Density</h4>
+                            <p>Mass vs. Volume</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="force">
+                        <div class="icon">🚀</div>
+                        <div class="info">
+                            <h4>Force</h4>
+                            <p>F = m * a</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="gravity">
+                        <div class="icon">🌍</div>
+                        <div class="info">
+                            <h4>Gravity</h4>
+                            <p>Gravitational pull</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="idealgas">
+                        <div class="icon">🎈</div>
+                        <div class="info">
+                            <h4>Ideal Gas</h4>
+                            <p>PV = nRT</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="speed">
+                        <div class="icon">🏎️</div>
+                        <div class="info">
+                            <h4>Speed</h4>
+                            <p>Distance & Time</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="temp">
+                        <div class="icon">🌡️</div>
+                        <div class="info">
+                            <h4>Temperature</h4>
+                            <p>Convert C/F/K</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="wave">
+                        <div class="icon">〰️</div>
+                        <div class="info">
+                            <h4>Wavelength</h4>
+                            <p>Freq vs Speed</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="work">
+                        <div class="icon">💪</div>
+                        <div class="info">
+                            <h4>Work & Power</h4>
+                            <p>Energy & Watts</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- New Travel Category -->
+            <div class="category-section">
+                <h3>Travel</h3>
+                <div class="card-grid">
+                    <!-- Moved cards -->
+                    <div class="calc-card" data-target="pace">
+                        <div class="icon">⏱️</div>
+                        <div class="info">
+                            <h4>Pace</h4>
+                            <p>Running pace & speed</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="fuel">
+                        <div class="icon">⛽</div>
+                        <div class="info">
+                            <h4>Fuel Cost</h4>
+                            <p>Trip expense estimator</p>
+                        </div>
+                    </div>
+                    <!-- New cards -->
+                    <div class="calc-card" data-target="autoloan">
+                        <div class="icon">🚗</div>
+                        <div class="info">
+                            <h4>Auto Loan</h4>
+                            <p>Car payment EMI</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="baggage">
+                        <div class="icon">🧳</div>
+                        <div class="info">
+                            <h4>Baggage Fee</h4>
+                            <p>Estimate airline fees</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="currency">
+                        <div class="icon">💱</div>
+                        <div class="info">
+                            <h4>Currency</h4>
+                            <p>Exchange converter</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="carbon">
+                        <div class="icon">✈️</div>
+                        <div class="info">
+                            <h4>Flight Carbon</h4>
+                            <p>CO₂ footprint</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="fueleff">
+                        <div class="icon">🍃</div>
+                        <div class="info">
+                            <h4>Efficiency</h4>
+                            <p>MPG to L/100km</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="roadtrip">
+                        <div class="icon">🗺️</div>
+                        <div class="info">
+                            <h4>Road Trip</h4>
+                            <p>Split group costs</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="timezone">
+                        <div class="icon">🕰️</div>
+                        <div class="info">
+                            <h4>Time Zone</h4>
+                            <p>Convert global times</p>
+                        </div>
+                    </div>
+                    <div class="calc-card" data-target="eta">
+                        <div class="icon">⏳</div>
+                        <div class="info">
+                            <h4>Travel ETA</h4>
+                            <p>Calculate arrival time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tool View Header -->
+        <div id="tool-header" style="display:none;" class="tool-header">
+            <button id="backBtn" class="back-btn">← Back to Hub</button>
+            <h2 id="currentToolTitle">Calculator</h2>
+            <button id="toggleHistory" class="icon-btn" title="View History" style="display: none;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="12 8 12 12 14 14"></polyline>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Tool Wrapper -->
+        <div id="tool-view-wrapper" class="view-panel tool-views">
+
+            <!-- Standard -->
+            <div id="view-standard" class="tool-view">
+                <div class="history-panel" id="historyPanel">
+                    <div class="history-header">
+                        <h2>History</h2><button id="closeHistory" class="icon-btn">&times;</button>
+                    </div>
+                    <div class="history-list" id="historyList"></div>
+                    <button id="clearHistory" class="clear-history-btn">Clear History</button>
+                </div>
+                <div class="calculator glass-panel">
+                    <div class="display">
+                        <div class="expression" id="expression"></div>
+                        <div class="current-input" id="currentInput">0</div>
+                    </div>
+                    <div class="keypad">
+                        <button class="btn btn-sci" data-action="sin">sin</button><button class="btn btn-sci"
+                            data-action="cos">cos</button><button class="btn btn-sci"
+                            data-action="tan">tan</button><button class="btn btn-sci" data-action="pi">π</button><button
+                            class="btn btn-sci" data-action="e">e</button>
+                        <button class="btn btn-sci" data-action="log">log</button><button class="btn btn-sci"
+                            data-action="ln">ln</button><button class="btn btn-sci" data-action="sqrt">√</button><button
+                            class="btn btn-sci" data-action="power">^</button><button class="btn btn-sci"
+                            data-action="open-paren">(</button>
+                        <button class="btn btn-sci" data-action="close-paren">)</button><button class="btn btn-action"
+                            data-action="clear">AC</button><button class="btn btn-action"
+                            data-action="delete">DEL</button><button class="btn btn-op"
+                            data-action="divide">÷</button><button class="btn btn-op" data-action="multiply">×</button>
+                        <button class="btn btn-num" data-action="7">7</button><button class="btn btn-num"
+                            data-action="8">8</button><button class="btn btn-num" data-action="9">9</button><button
+                            class="btn btn-op" data-action="subtract">−</button><button class="btn btn-sci"
+                            data-action="fact">x!</button>
+                        <button class="btn btn-num" data-action="4">4</button><button class="btn btn-num"
+                            data-action="5">5</button><button class="btn btn-num" data-action="6">6</button><button
+                            class="btn btn-op" data-action="add">+</button><button class="btn btn-sci"
+                            data-action="inv">1/x</button>
+                        <button class="btn btn-num" data-action="1">1</button><button class="btn btn-num"
+                            data-action="2">2</button><button class="btn btn-num" data-action="3">3</button><button
+                            class="btn btn-equal" data-action="calculate" style="grid-row: span 2;">=</button><button
+                            class="btn btn-sci" data-action="sq">x²</button>
+                        <button class="btn btn-num btn-zero" data-action="0"
+                            style="grid-column: span 2;">0</button><button class="btn btn-num"
+                            data-action="decimal">.</button><button class="btn btn-sci" data-action="percent">%</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generic Forms -->
+            <div id="view-bmi" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Weight:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="bmi-weight" style="flex:1;">
+                        <select id="bmi-weight-unit" style="flex-shrink:0;width:auto;min-width:80px;cursor:pointer;">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Height:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="bmi-height" style="flex:1;">
+                        <select id="bmi-height-unit" style="flex-shrink:0;width:auto;min-width:80px;cursor:pointer;">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="calcBMI()">Calculate</button>
+                <div class="result-box" id="bmi-result">--</div>
+            </div>
+
+            <div id="view-sip" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Monthly Inv (₹/$):</label><input type="number" id="sip-amount"></div>
+                <div class="input-group"><label>Rate (% p.a):</label><input type="number" id="sip-rate"></div>
+                <div class="input-group"><label>Years:</label><input type="number" id="sip-years"></div>
+                <button class="submit-btn" onclick="calcSIP()">Calculate</button>
+                <div class="result-box" id="sip-result">--</div>
+            </div>
+
+            <div id="view-gst" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Amount:</label><input type="number" id="gst-amount"></div>
+                <div class="input-group"><label>GST Rate (%):</label><input type="number" id="gst-rate"></div>
+                <div class="action-row"><button class="submit-btn" onclick="calcGST('add')">+ Add</button><button
+                        class="submit-btn" onclick="calcGST('remove')">- Remove</button></div>
+                <div class="result-box" id="gst-result">--</div>
+            </div>
+
+            <div id="view-bmr" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Gender:</label><select id="bmr-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select></div>
+                <div class="input-group"><label>Age:</label><input type="number" id="bmr-age"></div>
+                <div class="input-group"><label>Weight (kg):</label><input type="number" id="bmr-weight"></div>
+                <div class="input-group"><label>Height (cm):</label><input type="number" id="bmr-height"></div>
+                <button class="submit-btn" onclick="calcBMR()">Calculate</button>
+                <div class="result-box" id="bmr-result">--</div>
+            </div>
+
+            <div id="view-quadratic" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>a:</label><input type="number" id="quad-a"></div>
+                <div class="input-group"><label>b:</label><input type="number" id="quad-b"></div>
+                <div class="input-group"><label>c:</label><input type="number" id="quad-c"></div>
+                <button class="submit-btn" onclick="calcQuad()">Solve</button>
+                <div class="result-box" id="quad-result">--</div>
+            </div>
+
+            <div id="view-ohms" class="tool-view glass-panel form-container">
+                <p style="color:var(--text-muted);font-size:0.9rem;">Fill 2 to find 3rd.</p>
+                <div class="input-group"><label>Voltage (V):</label><input type="number" id="ohm-v"></div>
+                <div class="input-group"><label>Current (I):</label><input type="number" id="ohm-i"></div>
+                <div class="input-group"><label>Resistance (R):</label><input type="number" id="ohm-r"></div>
+                <div class="action-row"><button class="submit-btn" onclick="calcOhm()">Calc</button><button
+                        class="submit-btn clear-btn" onclick="clearOhm()">Clear</button></div>
+                <div class="result-box" id="ohm-result">--</div>
+            </div>
+
+            <div id="view-discount" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Original Price:</label><input type="number" id="disc-price"></div>
+                <div class="input-group"><label>Discount (%):</label><input type="number" id="disc-percent"></div>
+                <button class="submit-btn" onclick="calcDiscount()">Calculate</button>
+                <div class="result-box" id="disc-result">--</div>
+            </div>
+
+            <div id="view-fuel" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Distance (km):</label><input type="number" id="fuel-dist"></div>
+                <div class="input-group"><label>Efficiency (km/L):</label><input type="number" id="fuel-eff"></div>
+                <div class="input-group"><label>Fuel Price:</label><input type="number" id="fuel-price"></div>
+                <button class="submit-btn" onclick="calcFuel()">Calculate</button>
+                <div class="result-box" id="fuel-result">--</div>
+            </div>
+
+            <div id="view-sleep" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Wake up at:</label><input type="time" id="sleep-wake"></div>
+                <button class="submit-btn" onclick="calcSleep()">Calculate Bedtimes</button>
+                <div class="result-box" id="sleep-result" style="font-size:1rem;">--</div>
+            </div>
+
+            <div id="view-bpm" class="tool-view glass-panel form-container">
+                <div class="tap-area" id="bpm-tap-btn">TAP</div>
+                <button class="submit-btn clear-btn" style="margin-top:20px;" onclick="resetBPM()">Reset</button>
+                <div class="result-box" id="bpm-result">0 BPM</div>
+            </div>
+
+            <!-- NEW: Age Calculator -->
+            <div id="view-age" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Date of Birth:</label>
+                    <input type="date" id="age-dob">
+                </div>
+                <div class="input-group">
+                    <label>Age At Date:</label>
+                    <input type="date" id="age-target">
+                </div>
+                <button class="submit-btn" onclick="calcAge()">Calculate Age</button>
+                <div class="result-box" id="age-result" style="font-size:1.2rem;">--</div>
+            </div>
+
+            <!-- NEW: Pace Calculator -->
+            <div id="view-pace" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Distance:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="pace-dist" style="flex:1;">
+                        <select id="pace-dist-unit" style="flex-shrink:0;width:80px;">
+                            <option value="km">km</option>
+                            <option value="mi">miles</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Time Taken (HH:MM:SS):</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="number" id="pace-h" placeholder="HH">
+                        <input type="number" id="pace-m" placeholder="MM">
+                        <input type="number" id="pace-s" placeholder="SS">
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="calcPace()">Calculate Pace</button>
+                <div class="result-box" id="pace-result" style="font-size:1.2rem;">--</div>
+            </div>
+
+            <!-- NEW: Full Macros Calculator -->
+            <div id="view-macros" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Gender:</label>
+                    <select id="mac-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>Age (years):</label><input type="number" id="mac-age"></div>
+
+                <!-- Use the same dual-unit style as BMI -->
+                <div class="input-group">
+                    <label>Weight:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="mac-weight" style="flex:1;">
+                        <select id="mac-weight-unit" style="flex-shrink:0;width:80px;">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Height:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="mac-height" style="flex:1;">
+                        <select id="mac-height-unit" style="flex-shrink:0;width:80px;">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Activity Level:</label>
+                    <select id="mac-activity">
+                        <option value="1.2">Sedentary (Little to no exercise)</option>
+                        <option value="1.375">Lightly Active (1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (3-5 days/week)</option>
+                        <option value="1.725">Very Active (6-7 days/week)</option>
+                        <option value="1.9">Extra Active (Labor job / training twice)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Goal:</label>
+                    <select id="mac-goal">
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="cut">Fat Loss (-500 kcal)</option>
+                        <option value="bulk">Muscle Gain (+300 kcal)</option>
+                    </select>
+                </div>
+                <!-- Diet preference -->
+                <div class="input-group">
+                    <label>Diet Preference:</label>
+                    <select id="mac-diet">
+                        <option value="balanced">Balanced (30% P / 35% F / 35% C)</option>
+                        <option value="lowcarb">Low Carb (40% P / 40% F / 20% C)</option>
+                        <option value="highprotein">High Protein (40% P / 30% F / 30% C)</option>
+                    </select>
+                </div>
+
+                <button class="submit-btn" onclick="calcMacros()">Calculate Plan</button>
+                <div class="result-box" id="mac-result"
+                    style="font-size:1rem;display:flex;flex-direction:column;gap:10px;">--</div>
+            </div>
+
+            <!-- NEW: Electricity Cost Calculator -->
+            <div id="view-electricity" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Device Power (Watts):</label>
+                    <input type="number" id="elec-watts" placeholder="e.g., 1000 for 1kW">
+                </div>
+                <div class="input-group">
+                    <label>Hours of usage per day:</label>
+                    <input type="number" id="elec-hours" placeholder="e.g., 5">
+                </div>
+                <div class="input-group">
+                    <label>Cost per kWh (Currency):</label>
+                    <input type="number" id="elec-rate" step="0.01" placeholder="e.g., 0.12">
+                </div>
+                <button class="submit-btn" onclick="calcElectricity()">Calculate Cost</button>
+                <div class="result-box" id="elec-result" style="font-size:1.1rem;line-height:1.4;">--</div>
+            </div>
+
+            <!-- NEW: Water Calculator -->
+            <div id="view-water" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Weight:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="water-weight" style="flex:1;">
+                        <select id="water-weight-unit" style="flex-shrink:0;width:80px;">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Daily Exercise (minutes):</label>
+                    <input type="number" id="water-exc" placeholder="e.g., 30">
+                </div>
+                <button class="submit-btn" onclick="calcWater()">Calculate</button>
+                <div class="result-box" id="water-result" style="font-size:1.2rem;">--</div>
+            </div>
+
+            <!-- NEW: TDEE Calculator -->
+            <div id="view-tdee" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Gender:</label>
+                    <select id="tdee-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>Age:</label><input type="number" id="tdee-age"></div>
+                <div class="input-group">
+                    <label>Weight:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="tdee-weight" style="flex:1;">
+                        <select id="tdee-weight-unit" style="flex-shrink:0;width:80px;">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Height:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="tdee-height" style="flex:1;">
+                        <select id="tdee-height-unit" style="flex-shrink:0;width:80px;">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Activity Level:</label>
+                    <select id="tdee-activity">
+                        <option value="1.2">Sedentary (Little to no exercise)</option>
+                        <option value="1.375">Lightly Active (1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (3-5 days/week)</option>
+                        <option value="1.725">Very Active (6-7 days/week)</option>
+                        <option value="1.9">Extra Active (Labor job / training twice)</option>
+                    </select>
+                </div>
+                <button class="submit-btn" onclick="calcTDEE()">Calculate TDEE</button>
+                <div class="result-box" id="tdee-result" style="font-size:1.2rem;">--</div>
+            </div>
+
+            <!-- NEW: Body Fat Calculator -->
+            <div id="view-bodyfat" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Gender:</label>
+                    <select id="bf-gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>Age:</label><input type="number" id="bf-age"></div>
+                <div class="input-group">
+                    <label>Weight:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="bf-weight" style="flex:1;">
+                        <select id="bf-weight-unit" style="flex-shrink:0;width:80px;">
+                            <option value="kg">kg</option>
+                            <option value="lbs">lbs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Height:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="bf-height" style="flex:1;">
+                        <select id="bf-height-unit" style="flex-shrink:0;width:80px;">
+                            <option value="cm">cm</option>
+                            <option value="in">in</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="calcBodyFat()">Calculate Body Fat %</button>
+                <div class="result-box" id="bf-result" style="font-size:1.2rem;">--</div>
+            </div>
+
+            <!-- New Math Forms -->
+            <div id="view-fraction" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Fraction 1:</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="number" id="frac1-n" placeholder="Num" style="flex:1;">
+                        <span style="align-self:center;">/</span>
+                        <input type="number" id="frac1-d" placeholder="Den" style="flex:1;">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Operation:</label>
+                    <select id="frac-op">
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Fraction 2:</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="number" id="frac2-n" placeholder="Num" style="flex:1;">
+                        <span style="align-self:center;">/</span>
+                        <input type="number" id="frac2-d" placeholder="Den" style="flex:1;">
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="calcFraction()">Calculate</button>
+                <div class="result-box" id="frac-result">--</div>
+            </div>
+
+            <div id="view-factor" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Number:</label><input type="number" id="factor-num"></div>
+                <button class="submit-btn" onclick="calcFactor()">Find Factors</button>
+                <div class="result-box" id="factor-result" style="font-size:1.1rem;word-break:break-word;">--</div>
+            </div>
+
+            <div id="view-lcmgcd" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Number 1:</label><input type="number" id="lg-num1"></div>
+                <div class="input-group"><label>Number 2:</label><input type="number" id="lg-num2"></div>
+                <button class="submit-btn" onclick="calcLCMGCD()">Calculate</button>
+                <div class="result-box" id="lg-result">--</div>
+            </div>
+
+            <div id="view-log" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Base:</label><input type="number" id="log-base" placeholder="e.g. 10 or 2"></div>
+                <div class="input-group"><label>Value:</label><input type="number" id="log-val"></div>
+                <button class="submit-btn" onclick="calcLog()">Calculate Log</button>
+                <div class="result-box" id="log-result">--</div>
+            </div>
+
+            <div id="view-percent" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Percentage (%):</label><input type="number" id="pct-p"></div>
+                <div class="input-group"><label>Total Number:</label><input type="number" id="pct-n"></div>
+                <button class="submit-btn" onclick="calcPercent()">Calculate</button>
+                <div class="result-box" id="pct-result">--</div>
+            </div>
+
+            <div id="view-stddev" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Values (comma separated):</label>
+                    <input type="text" id="stddev-vals" placeholder="e.g. 1, 2, 3, 4.5">
+                </div>
+                <button class="submit-btn" onclick="calcStdDev()">Calculate Std Dev</button>
+                <div class="result-box" id="stddev-result" style="font-size:1.1rem;">--</div>
+            </div>
+
+            <div id="view-trig" class="tool-view glass-panel form-container">
+                <div class="input-group">
+                    <label>Angle:</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="number" id="trig-angle" style="flex:1;">
+                        <select id="trig-unit" style="flex-shrink:0;width:90px;">
+                            <option value="deg">Degrees</option>
+                            <option value="rad">Radians</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="calcTrig()">Calculate Trig</button>
+                <div class="result-box" id="trig-result" style="font-size:1.1rem;line-height:1.4;">--</div>
+            </div>
+
+            <div id="view-primefact" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Number:</label><input type="number" id="pf-num"></div>
+                <button class="submit-btn" onclick="calcPrimeFact()">Find Prime Factors</button>
+                <div class="result-box" id="pf-result" style="font-size:1.2rem;word-break:break-word;">--</div>
+            </div>
+
+            <!-- New Science Forms -->
+            <div id="view-density" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Mass (kg):</label><input type="number" id="den-m"></div>
+                <div class="input-group"><label>Volume (m³):</label><input type="number" id="den-v"></div>
+                <button class="submit-btn" onclick="calcDensity()">Calculate Density</button>
+                <div class="result-box" id="den-result">--</div>
+            </div>
+
+            <div id="view-force" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Mass (kg):</label><input type="number" id="force-m"></div>
+                <div class="input-group"><label>Acceleration (m/s²):</label><input type="number" id="force-a"></div>
+                <button class="submit-btn" onclick="calcForce()">Calculate Force</button>
+                <div class="result-box" id="force-result">--</div>
+            </div>
+
+            <div id="view-gravity" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Mass 1 (kg):</label><input type="number" id="grav-m1"></div>
+                <div class="input-group"><label>Mass 2 (kg):</label><input type="number" id="grav-m2"></div>
+                <div class="input-group"><label>Radius/Dist (m):</label><input type="number" id="grav-r"></div>
+                <button class="submit-btn" onclick="calcGravity()">Calculate Gravity</button>
+                <div class="result-box" id="grav-result" style="font-size:1.1rem;">--</div>
+            </div>
+
+            <div id="view-idealgas" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Fill 3 to find the 4th (R = 8.314)</p>
+                <div class="input-group"><label>Pressure (Pa):</label><input type="number" id="gas-p"></div>
+                <div class="input-group"><label>Volume (m³):</label><input type="number" id="gas-v"></div>
+                <div class="input-group"><label>Moles (n):</label><input type="number" id="gas-n"></div>
+                <div class="input-group"><label>Temp (K):</label><input type="number" id="gas-t"></div>
+                <div class="action-row">
+                    <button class="submit-btn" onclick="calcIdealGas()">Calc</button>
+                    <button class="submit-btn clear-btn" onclick="clearIdealGas()">Clear</button>
+                </div>
+                <div class="result-box" id="gas-result">--</div>
+            </div>
+
+            <div id="view-speed" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Fill 2 to find the 3rd</p>
+                <div class="input-group"><label>Speed (v):</label><input type="number" id="spd-v"></div>
+                <div class="input-group"><label>Distance (d):</label><input type="number" id="spd-d"></div>
+                <div class="input-group"><label>Time (t):</label><input type="number" id="spd-t"></div>
+                <div class="action-row">
+                    <button class="submit-btn" onclick="calcSpeed()">Calc</button>
+                    <button class="submit-btn clear-btn" onclick="clearSpeed()">Clear</button>
+                </div>
+                <div class="result-box" id="spd-result">--</div>
+            </div>
+
+            <div id="view-temp" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Type in any box to convert</p>
+                <div class="input-group"><label>Celsius (°C):</label><input type="number" id="tmp-c" oninput="convertTemp('C')"></div>
+                <div class="input-group"><label>Fahrenheit (°F):</label><input type="number" id="tmp-f" oninput="convertTemp('F')"></div>
+                <div class="input-group"><label>Kelvin (K):</label><input type="number" id="tmp-k" oninput="convertTemp('K')"></div>
+                <button class="submit-btn clear-btn" style="margin-top:10px;" onclick="clearTemp()">Clear</button>
+            </div>
+
+            <div id="view-wave" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Fill 2 to find the 3rd</p>
+                <div class="input-group"><label>Speed (v in m/s):</label><input type="number" id="wav-v"></div>
+                <div class="input-group"><label>Frequency (f in Hz):</label><input type="number" id="wav-f"></div>
+                <div class="input-group"><label>Wavelength (λ in m):</label><input type="number" id="wav-l"></div>
+                <div class="action-row">
+                    <button class="submit-btn" onclick="calcWave()">Calc</button>
+                    <button class="submit-btn clear-btn" onclick="clearWave()">Clear</button>
+                </div>
+                <div class="result-box" id="wav-result">--</div>
+            </div>
+
+            <div id="view-work" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Force (N):</label><input type="number" id="wk-f"></div>
+                <div class="input-group"><label>Distance (m):</label><input type="number" id="wk-d"></div>
+                <div class="input-group"><label>Time (s) [Optional to get Power]:</label><input type="number" id="wk-t"></div>
+                <button class="submit-btn" onclick="calcWork()">Calculate</button>
+                <div class="result-box" id="wk-result" style="font-size:1.1rem;line-height:1.4;">--</div>
+            </div>
+            <!-- New Travel Forms -->
+            <div id="view-autoloan" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Car Price ($):</label><input type="number" id="auto-price"></div>
+                <div class="input-group"><label>Down Payment ($):</label><input type="number" id="auto-down"></div>
+                <div class="input-group"><label>Interest Rate (%):</label><input type="number" id="auto-rate"></div>
+                <div class="input-group"><label>Loan Term (Months):</label><input type="number" id="auto-term"></div>
+                <button class="submit-btn" onclick="window.calcAutoLoan()">Calculate EMI</button>
+                <div class="result-box" id="auto-result">--</div>
+            </div>
+
+            <div id="view-baggage" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Bags Checked:</label><input type="number" id="bag-count"></div>
+                <div class="input-group"><label>Overweight Bags:</label><input type="number" id="bag-over"></div>
+                <button class="submit-btn" onclick="window.calcBaggage()">Estimate Fees</button>
+                <div class="result-box" id="bag-result">--</div>
+            </div>
+
+            <div id="view-currency" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Using static demo rates (USD vs EUR/GBP/INR)</p>
+                <div class="input-group"><label>Amount:</label><input type="number" id="curr-amount"></div>
+                <div class="input-group">
+                    <label>From:</label>
+                    <select id="curr-from">
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="INR">INR</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>To:</label>
+                    <select id="curr-to">
+                        <option value="EUR">EUR</option>
+                        <option value="USD">USD</option>
+                        <option value="GBP">GBP</option>
+                        <option value="INR">INR</option>
+                    </select>
+                </div>
+                <button class="submit-btn" onclick="window.calcCurrency()">Convert</button>
+                <div class="result-box" id="curr-result">--</div>
+            </div>
+
+            <div id="view-carbon" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Flight Hours:</label><input type="number" id="carbon-hrs"></div>
+                <div class="input-group">
+                    <label>Seat Class:</label>
+                    <select id="carbon-class">
+                        <option value="1">Economy</option>
+                        <option value="1.5">Premium Economy</option>
+                        <option value="2">Business</option>
+                        <option value="3">First Class</option>
+                    </select>
+                </div>
+                <button class="submit-btn" onclick="window.calcCarbon()">Calculate CO₂</button>
+                <div class="result-box" id="carbon-result">--</div>
+            </div>
+
+            <div id="view-fueleff" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>MPG (US):</label><input type="number" id="fe-mpg" oninput="window.calcFuelEff('mpg')"></div>
+                <div class="input-group"><label>L/100km:</label><input type="number" id="fe-lp" oninput="window.calcFuelEff('lp')"></div>
+                <button class="submit-btn clear-btn" style="margin-top:10px;" onclick="window.clearFuelEff()">Clear</button>
+            </div>
+
+            <div id="view-roadtrip" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Total Distance (km/mi):</label><input type="number" id="rt-dist"></div>
+                <div class="input-group"><label>Efficiency (km/L or MPG):</label><input type="number" id="rt-eff"></div>
+                <div class="input-group"><label>Fuel Price:</label><input type="number" id="rt-price"></div>
+                <div class="input-group"><label>Hotel/Food Total:</label><input type="number" id="rt-hotel"></div>
+                <div class="input-group"><label>People Splitting:</label><input type="number" id="rt-people"></div>
+                <button class="submit-btn" onclick="window.calcRoadTrip()">Split Costs</button>
+                <div class="result-box" id="rt-result" style="font-size:1.1rem;line-height:1.4;">--</div>
+            </div>
+
+            <div id="view-timezone" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Local Time:</label><input type="time" id="tz-time"></div>
+                <div class="input-group"><label>Offset Difference (e.g. -3 for PT to ET):</label><input type="number" id="tz-offset"></div>
+                <button class="submit-btn" onclick="window.calcTimeZone()">Convert Time</button>
+                <div class="result-box" id="tz-result" style="font-size:1.3rem;">--</div>
+            </div>
+
+            <div id="view-eta" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Departure Time:</label><input type="time" id="eta-dep"></div>
+                <div class="input-group"><label>Duration (Hours):</label><input type="number" id="eta-hrs"></div>
+                <div class="input-group"><label>Duration (Mins):</label><input type="number" id="eta-mins"></div>
+                <button class="submit-btn" onclick="window.calcETA()">Calculate ETA</button>
+                <div class="result-box" id="eta-result" style="font-size:1.3rem;">--</div>
+            </div>
+
+            <!-- New Shopping & Personal Forms -->
+            <div id="view-salestax" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Price before tax ($):</label><input type="number" id="tax-price"></div>
+                <div class="input-group"><label>Tax Rate (%):</label><input type="number" id="tax-rate"></div>
+                <button class="submit-btn" onclick="window.calcSalesTax()">Calculate</button>
+                <div class="result-box" id="tax-result">--</div>
+            </div>
+
+            <div id="view-tip" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Bill Amount ($):</label><input type="number" id="tip-amount"></div>
+                <div class="input-group"><label>Tip Percentage (%):</label><input type="number" id="tip-rate"></div>
+                <div class="input-group"><label>Split between (People):</label><input type="number" id="tip-split"></div>
+                <button class="submit-btn" onclick="window.calcTip()">Calculate Tip</button>
+                <div class="result-box" id="tip-result">--</div>
+            </div>
+
+            <div id="view-inflation" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Starting Amount ($):</label><input type="number" id="inf-amount"></div>
+                <div class="input-group"><label>Average Inflation Rate (%):</label><input type="number" id="inf-rate"></div>
+                <div class="input-group"><label>Years:</label><input type="number" id="inf-years"></div>
+                <button class="submit-btn" onclick="window.calcInflation()">Calculate Buying Power</button>
+                <div class="result-box" id="inf-result">--</div>
+            </div>
+
+            <div id="view-salary" class="tool-view glass-panel form-container">
+                <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Fill either Salary or Hourly to convert</p>
+                <div class="input-group"><label>Annual Salary ($):</label><input type="number" id="sal-annual"></div>
+                <div class="input-group"><label>Hourly Wage ($):</label><input type="number" id="sal-hourly"></div>
+                <div class="input-group"><label>Hours worked per week:</label><input type="number" value="40" id="sal-hours"></div>
+                <div class="action-row">
+                    <button class="submit-btn" onclick="window.calcSalary()">Convert</button>
+                    <button class="submit-btn clear-btn" onclick="window.clearSalary()">Clear</button>
+                </div>
+                <div class="result-box" id="sal-result">--</div>
+            </div>
+
+            <div id="view-roi" class="tool-view glass-panel form-container">
+                <div class="input-group"><label>Amount Invested ($):</label><input type="number" id="roi-invested"></div>
+                <div class="input-group"><label>Amount Returned ($):</label><input type="number" id="roi-returned"></div>
+                <button class="submit-btn" onclick="window.calcROI()">Calculate ROI</button>
+                <div class="result-box" id="roi-result">--</div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
